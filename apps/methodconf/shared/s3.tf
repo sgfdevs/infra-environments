@@ -1,6 +1,6 @@
 locals {
   k3s_oidc_issuer               = "k8s-oidc.sgf.dev"
-  methodconf_media_environments = toset(["production", "staging"])
+  methodconf_media_environments = toset([local.environment])
 }
 
 resource "aws_s3_bucket" "media" {

@@ -5,7 +5,7 @@ resource "cloudflare_dns_record" "sgfwebdevs_com_ses_dkim" {
     "o7dof6ixwq3u2eeop5nwjndad3d2bdec" = "o7dof6ixwq3u2eeop5nwjndad3d2bdec.dkim.amazonses.com"
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.key}._domainkey"
   type    = "CNAME"
   content = each.value
@@ -15,7 +15,7 @@ resource "cloudflare_dns_record" "sgfwebdevs_com_ses_dkim" {
 }
 
 resource "cloudflare_dns_record" "sgfwebdevs_com_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = "inbound-smtp.us-west-2.amazonaws.com"
@@ -26,7 +26,7 @@ resource "cloudflare_dns_record" "sgfwebdevs_com_mx" {
 }
 
 resource "cloudflare_dns_record" "sgfwebdevs_com_ses_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_amazonses"
   type    = "TXT"
   content = "sIVfRO5IGWfzsvs5trihmWgACiBR5iKLjZ1mssFbRJ8="
@@ -36,7 +36,7 @@ resource "cloudflare_dns_record" "sgfwebdevs_com_ses_verification" {
 }
 
 resource "cloudflare_dns_record" "sgfwebdevs_com_ses_verification_legacy" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "amazonses:sIVfRO5IGWfzsvs5trihmWgACiBR5iKLjZ1mssFbRJ8="

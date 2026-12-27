@@ -1,3 +1,7 @@
+locals {
+  environment = "staging"
+}
+
 resource "vault_policy" "sgf_dev_staging" {
   name   = "sgf-dev-staging"
   policy = <<-EOT

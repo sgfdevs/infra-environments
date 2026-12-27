@@ -14,7 +14,7 @@ data "aws_sesv2_email_identity_mail_from_attributes" "methodconf_com" {
 resource "cloudflare_dns_record" "methodconf_com_access" {
   for_each = toset(["mail", "mailadmin", "webmail"])
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.key
   type    = "CNAME"
   content = "pixel.mxrouting.net"
@@ -35,7 +35,7 @@ resource "cloudflare_dns_record" "methodconf_com_mx" {
     }
   }
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = each.value.content
@@ -46,7 +46,7 @@ resource "cloudflare_dns_record" "methodconf_com_mx" {
 }
 
 resource "cloudflare_dns_record" "methodconf_com_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "v=spf1 include:mxlogin.com -all"
@@ -56,7 +56,7 @@ resource "cloudflare_dns_record" "methodconf_com_spf" {
 }
 
 resource "cloudflare_dns_record" "methodconf_com_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "x._domainkey"
   type    = "TXT"
   content = "v=DKIM1; k=rsa; p=${local.methodconf_com_dkim_public_key}"
@@ -66,7 +66,7 @@ resource "cloudflare_dns_record" "methodconf_com_dkim" {
 }
 
 resource "cloudflare_dns_record" "methodconf_com_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc"
   type    = "TXT"
   content = "v=DMARC1; p=none; pct=100; rua=mailto:re+e5evkelgcqo@dmarc.postmarkapp.com; sp=none; adkim=s; aspf=r;"
@@ -78,7 +78,7 @@ resource "cloudflare_dns_record" "methodconf_com_dmarc" {
 resource "cloudflare_dns_record" "methodconf_com_ses_dkim" {
   for_each = toset(data.aws_sesv2_email_identity.methodconf_com.dkim_signing_attributes[0].tokens)
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.value}._domainkey"
   type    = "CNAME"
   content = "${each.value}.dkim.amazonses.com"
@@ -88,7 +88,7 @@ resource "cloudflare_dns_record" "methodconf_com_ses_dkim" {
 }
 
 resource "cloudflare_dns_record" "methodconf_com_ses_mail_from_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = data.aws_sesv2_email_identity_mail_from_attributes.methodconf_com.mail_from_domain
   type     = "MX"
   content  = "feedback-smtp.${var.aws_region}.amazonses.com"
@@ -99,7 +99,7 @@ resource "cloudflare_dns_record" "methodconf_com_ses_mail_from_mx" {
 }
 
 resource "cloudflare_dns_record" "methodconf_com_ses_mail_from_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = data.aws_sesv2_email_identity_mail_from_attributes.methodconf_com.mail_from_domain
   type    = "TXT"
   content = "v=spf1 include:amazonses.com -all"

@@ -5,7 +5,7 @@ locals {
 resource "cloudflare_dns_record" "hack4goodsgf_com_access" {
   for_each = toset(["mail", "mailadmin"])
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.key
   type    = "CNAME"
   content = "pixel.mxrouting.net"
@@ -26,7 +26,7 @@ resource "cloudflare_dns_record" "hack4goodsgf_com_mx" {
     }
   }
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = each.value.content
@@ -37,7 +37,7 @@ resource "cloudflare_dns_record" "hack4goodsgf_com_mx" {
 }
 
 resource "cloudflare_dns_record" "hack4goodsgf_com_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "\"v=spf1 include:mxlogin.com -all\""
@@ -47,7 +47,7 @@ resource "cloudflare_dns_record" "hack4goodsgf_com_spf" {
 }
 
 resource "cloudflare_dns_record" "hack4goodsgf_com_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "x._domainkey"
   type    = "TXT"
   content = "\"v=DKIM1; k=rsa; p=${substr(local.hack4goodsgf_com_dkim_public_key, 0, 237)}\" \"${substr(local.hack4goodsgf_com_dkim_public_key, 237, -1)}\""
@@ -57,7 +57,7 @@ resource "cloudflare_dns_record" "hack4goodsgf_com_dkim" {
 }
 
 resource "cloudflare_dns_record" "hack4goodsgf_com_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc"
   type    = "TXT"
   content = "\"v=DMARC1; p=none; pct=100; rua=mailto:re+vaeco7g957f@dmarc.postmarkapp.com; sp=none; adkim=s; aspf=r;\""

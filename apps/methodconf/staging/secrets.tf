@@ -1,3 +1,7 @@
+locals {
+  environment = "staging"
+}
+
 resource "vault_policy" "methodconf_staging" {
   name   = "methodconf-staging"
   policy = <<-EOT

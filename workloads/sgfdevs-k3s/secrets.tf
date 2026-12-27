@@ -1,12 +1,12 @@
 module "ssh_key" {
-  source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=main"
+  source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
   name                 = "infra-vm-workloads"
   key_version          = 1
   ssm_private_key_path = "${local.ssm_key_prefix}/ssh-private-key"
 }
 
 module "git_deploy_key" {
-  source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=main"
+  source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
   name                 = "infra-vm-workloads"
   key_version          = 1
   ssm_private_key_path = "${local.ssm_key_prefix}/git-deploy-private-key"

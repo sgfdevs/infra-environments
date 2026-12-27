@@ -1,7 +1,10 @@
 locals {
-  sgf_dev_ses_senders = {
+  sgf_dev_ses_addresses = {
     production = "website@sgf.dev"
     staging    = "website-staging@sgf.dev"
+  }
+  sgf_dev_ses_senders = {
+    (local.environment) = local.sgf_dev_ses_addresses[local.environment]
   }
   sgf_dev_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
 }

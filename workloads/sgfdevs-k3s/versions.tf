@@ -1,11 +1,9 @@
 terraform {
   required_version = ">= 1.12"
 
+  backend "s3" {}
+
   required_providers {
-    ansible = {
-      source  = "ansible/ansible"
-      version = "~> 1.5"
-    }
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.73"

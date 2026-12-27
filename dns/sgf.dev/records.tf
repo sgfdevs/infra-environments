@@ -1,21 +1,9 @@
-terraform {
-  required_providers {
-    aws = {
-      source = "hashicorp/aws"
-    }
-
-    cloudflare = {
-      source = "cloudflare/cloudflare"
-    }
-  }
-}
-
 locals {
   records = {
     apex = {
       name    = "@"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -50,7 +38,7 @@ locals {
     cloud = {
       name    = "cloud"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -64,7 +52,7 @@ locals {
     crm = {
       name    = "crm"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -85,7 +73,7 @@ locals {
     docs = {
       name    = "docs"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -106,7 +94,7 @@ locals {
     glitchtip = {
       name    = "glitchtip"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -127,7 +115,7 @@ locals {
     id = {
       name    = "id"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -148,7 +136,7 @@ locals {
     k8s_oidc = {
       name    = "k8s-oidc"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -211,21 +199,21 @@ locals {
     newsletter = {
       name    = "newsletter"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     office = {
       name    = "office"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     outline = {
       name    = "outline"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -239,21 +227,21 @@ locals {
     plane = {
       name    = "plane"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     projects = {
       name    = "projects"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     plausible = {
       name    = "plausible"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -281,7 +269,7 @@ locals {
     sentry = {
       name    = "sentry"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -295,7 +283,7 @@ locals {
     staging = {
       name    = "staging"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -347,7 +335,7 @@ locals {
 resource "cloudflare_dns_record" "core" {
   for_each = local.records
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value.name
   type    = each.value.type
   content = each.value.content
@@ -357,7 +345,7 @@ resource "cloudflare_dns_record" "core" {
 }
 
 resource "cloudflare_zone_setting" "websockets" {
-  zone_id    = var.zone_id
+  zone_id    = data.cloudflare_zone.this.id
   setting_id = "websockets"
   value      = "on"
 }

@@ -1,24 +1,20 @@
-variable "zone_id" {
-  description = "Cloudflare zone ID for methodconf.com"
+variable "cloudflare_api_token" {
+  description = "Cloudflare API token with DNS edit and Tunnel read permissions"
   type        = string
+  sensitive   = true
+}
+
+variable "aws_region" {
+  description = "AWS region containing the SES identities"
+  type        = string
+  default     = "us-east-2"
+}
+
+variable "zone_name" {
+  type = string
 }
 
 variable "comment" {
   description = "Comment applied to managed DNS records"
-  type        = string
-}
-
-variable "aws_region" {
-  description = "AWS region containing the SES identity"
-  type        = string
-}
-
-variable "public_edge_target" {
-  description = "Shared edge target hostname for public platform CNAMEs"
-  type        = string
-}
-
-variable "k3s_tunnel_target" {
-  description = "Cloudflare Tunnel target for public cluster services"
   type        = string
 }

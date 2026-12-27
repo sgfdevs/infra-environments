@@ -1,5 +1,5 @@
 resource "vault_kv_secret_v2" "sgf_dev_meetup" {
-  for_each = toset(["production", "staging"])
+  for_each = toset([local.environment])
 
   mount        = var.applications_mount_path
   name         = "sgf-dev/${each.key}/meetup"
@@ -11,7 +11,7 @@ resource "vault_kv_secret_v2" "sgf_dev_meetup" {
 }
 
 resource "vault_kv_secret_v2" "sgf_dev_sentry" {
-  for_each = toset(["production", "staging"])
+  for_each = toset([local.environment])
 
   mount        = var.applications_mount_path
   name         = "sgf-dev/${each.key}/sentry"

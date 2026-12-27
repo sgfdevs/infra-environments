@@ -13,7 +13,7 @@ data "aws_sesv2_email_identity_mail_from_attributes" "sgf_dev" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = "sgf-dev.mail.protection.outlook.com"
@@ -24,7 +24,7 @@ resource "cloudflare_dns_record" "sgf_dev_mx" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "v=spf1 include:spf.protection.outlook.com -all"
@@ -45,7 +45,7 @@ resource "cloudflare_dns_record" "sgf_dev_microsoft_dkim" {
     }
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value.name
   type    = "CNAME"
   content = each.value.content
@@ -55,7 +55,7 @@ resource "cloudflare_dns_record" "sgf_dev_microsoft_dkim" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc"
   type    = "TXT"
   content = "v=DMARC1; p=none; pct=100; rua=mailto:re+w7uekgngs7n@dmarc.postmarkapp.com; sp=none; adkim=s; aspf=r;"
@@ -65,7 +65,7 @@ resource "cloudflare_dns_record" "sgf_dev_dmarc" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_bimi" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "default._bimi"
   type    = "TXT"
   content = "\"v=BIMI1; l=https://www.sgf.dev/bimi.svg; a=; avp=brand;\""
@@ -77,7 +77,7 @@ resource "cloudflare_dns_record" "sgf_dev_bimi" {
 resource "cloudflare_dns_record" "sgf_dev_ses_dkim" {
   for_each = toset(data.aws_sesv2_email_identity.sgf_dev.dkim_signing_attributes[0].tokens)
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.value}._domainkey"
   type    = "CNAME"
   content = "${each.value}.dkim.amazonses.com"
@@ -87,7 +87,7 @@ resource "cloudflare_dns_record" "sgf_dev_ses_dkim" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_ses_mail_from_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = data.aws_sesv2_email_identity_mail_from_attributes.sgf_dev.mail_from_domain
   type     = "MX"
   content  = "feedback-smtp.${var.aws_region}.amazonses.com"
@@ -98,7 +98,7 @@ resource "cloudflare_dns_record" "sgf_dev_ses_mail_from_mx" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_ses_mail_from_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = data.aws_sesv2_email_identity_mail_from_attributes.sgf_dev.mail_from_domain
   type    = "TXT"
   content = "v=spf1 include:amazonses.com -all"
@@ -108,7 +108,7 @@ resource "cloudflare_dns_record" "sgf_dev_ses_mail_from_spf" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_smtp2go_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "s470710._domainkey"
   type    = "CNAME"
   content = "dkim.smtp2go.net"
@@ -118,7 +118,7 @@ resource "cloudflare_dns_record" "sgf_dev_smtp2go_dkim" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_brevo_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "brevo-code:45c4b9a09b510161bd655fb1198fb245"
@@ -128,7 +128,7 @@ resource "cloudflare_dns_record" "sgf_dev_brevo_verification" {
 }
 
 resource "cloudflare_dns_record" "sgf_dev_mail_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "mail._domainkey"
   type    = "TXT"
   content = "k=rsa;p=${local.sgf_dev_mail_dkim_public_key}"
@@ -149,7 +149,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_mx" {
     }
   }
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "email"
   type     = "MX"
   content  = each.value.content
@@ -160,7 +160,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_mx" {
 }
 
 resource "cloudflare_dns_record" "email_sgf_dev_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "email"
   type    = "TXT"
   content = "v=spf1 include:mxlogin.com -all"
@@ -170,7 +170,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_spf" {
 }
 
 resource "cloudflare_dns_record" "email_sgf_dev_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "x._domainkey.email"
   type    = "TXT"
   content = "v=DKIM1; k=rsa; p=${local.email_sgf_dev_dkim_public_key}"
@@ -180,7 +180,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_dkim" {
 }
 
 resource "cloudflare_dns_record" "email_sgf_dev_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc.email"
   type    = "TXT"
   content = "v=DMARC1; p=none; pct=100; rua=mailto:re+myq6uaa4s9o@dmarc.postmarkapp.com; sp=none; adkim=s; aspf=r;"
@@ -190,7 +190,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_dmarc" {
 }
 
 resource "cloudflare_dns_record" "email_sgf_dev_bimi" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "default._bimi.email"
   type    = "TXT"
   content = "\"v=BIMI1; l=https://www.sgf.dev/bimi.svg; a=; avp=brand;\""
@@ -200,7 +200,7 @@ resource "cloudflare_dns_record" "email_sgf_dev_bimi" {
 }
 
 resource "cloudflare_dns_record" "api_sgf_dev_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "api"
   type     = "MX"
   content  = "mx5.dnihost.net"
@@ -211,7 +211,7 @@ resource "cloudflare_dns_record" "api_sgf_dev_mx" {
 }
 
 resource "cloudflare_dns_record" "api_sgf_dev_ses_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_amazonses.api"
   type    = "TXT"
   content = "ad1eLGblxZZAo4S+fV7ET4YospzsupjuHHAzy4en03M="
@@ -227,7 +227,7 @@ resource "cloudflare_dns_record" "api_sgf_dev_ses_dkim" {
     "g7vdgtjbddhiqf73iaobvawexotf4xaf" = "g7vdgtjbddhiqf73iaobvawexotf4xaf.dkim.amazonses.com"
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.key}._domainkey.api"
   type    = "CNAME"
   content = each.value
@@ -237,7 +237,7 @@ resource "cloudflare_dns_record" "api_sgf_dev_ses_dkim" {
 }
 
 resource "cloudflare_dns_record" "mail_out_aws_h4g_sgf_dev_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "mail-out-aws-h4g"
   type     = "MX"
   content  = "feedback-smtp.us-east-1.amazonses.com"
@@ -248,7 +248,7 @@ resource "cloudflare_dns_record" "mail_out_aws_h4g_sgf_dev_mx" {
 }
 
 resource "cloudflare_dns_record" "mail_out_aws_h4g_sgf_dev_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "mail-out-aws-h4g"
   type    = "TXT"
   content = "v=spf1 include:amazonses.com ~all"

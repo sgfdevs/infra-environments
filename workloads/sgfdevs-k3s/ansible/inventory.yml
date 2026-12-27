@@ -1,6 +1,41 @@
 ---
-plugin: cloud.terraform.terraform_provider
-binary_path: "tofu"
-state_file: ""
-project_path: ../tf
-search_child_modules: true
+all:
+  children:
+    k3s_cluster:
+      vars:
+        ansible_user: admin
+        ansible_ssh_use_ssh_agent: "false"
+        ssm_private_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/ssh-private-key
+        ssm_git_deploy_private_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/git-deploy-private-key
+        ssm_opensgf_aws_account_id_path: /vm-workloads/sgfdevs/infra-vm-workloads/opensgf-aws-account-id
+        ssm_lz_aws_account_id_path: /vm-workloads/sgfdevs/infra-vm-workloads/lz-aws-account-id
+        ssm_seaweedfs_s3_admin_access_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/seaweedfs-s3-admin-access-key
+        ssm_seaweedfs_s3_admin_secret_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/seaweedfs-s3-admin-secret-key
+        ssm_seaweedfs_s3_obs_access_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/seaweedfs-s3-observability-access-key
+        ssm_seaweedfs_s3_obs_secret_key_path: /vm-workloads/sgfdevs/infra-vm-workloads/seaweedfs-s3-observability-secret-key
+        data_disk_interface: scsi1
+      children:
+        k3s_servers:
+          vars:
+            proxmox_vm_role: server
+          hosts:
+            sgfdevs-k3s-01:
+              ansible_host: 10.20.4.10
+              node_name: x86-node-01
+            sgfdevs-k3s-02:
+              ansible_host: 10.20.4.11
+              node_name: x86-node-02
+            sgfdevs-k3s-03:
+              ansible_host: 10.20.4.12
+              node_name: x86-node-03
+        k3s_agents:
+          vars:
+            proxmox_vm_role: agent
+          hosts: {}
+    k3s_x86_64_v2:
+      hosts:
+        sgfdevs-k3s-03:
+    k3s_x86_64_v3:
+      hosts:
+        sgfdevs-k3s-01:
+        sgfdevs-k3s-02:

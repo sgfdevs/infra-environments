@@ -1,7 +1,10 @@
 locals {
-  methodconf_ses_senders = {
+  methodconf_ses_addresses = {
     production = "website@methodconf.com"
     staging    = "website-staging@methodconf.com"
+  }
+  methodconf_ses_senders = {
+    (local.environment) = local.methodconf_ses_addresses[local.environment]
   }
   methodconf_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/methodconf/MethodConfSESSender"
 }

@@ -22,7 +22,7 @@ resource "cloudflare_dns_record" "helpsgf_com_mx" {
     }
   }
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = each.value.content
@@ -33,7 +33,7 @@ resource "cloudflare_dns_record" "helpsgf_com_mx" {
 }
 
 resource "cloudflare_dns_record" "helpsgf_com_ses_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_amazonses"
   type    = "TXT"
   content = "agM3t5yi5MRn58esHR3DZN+Ih29xj3e2t9N8herMIkw="
@@ -43,7 +43,7 @@ resource "cloudflare_dns_record" "helpsgf_com_ses_verification" {
 }
 
 resource "cloudflare_dns_record" "helpsgf_com_ses_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "amazonses"
   type    = "TXT"
   content = "v=spf1 include:amazonses.com ~all"

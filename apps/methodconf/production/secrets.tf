@@ -1,3 +1,7 @@
+locals {
+  environment = "production"
+}
+
 resource "vault_policy" "methodconf_production" {
   name   = "methodconf-production"
   policy = <<-EOT

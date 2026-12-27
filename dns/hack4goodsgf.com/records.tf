@@ -1,17 +1,9 @@
-terraform {
-  required_providers {
-    cloudflare = {
-      source = "cloudflare/cloudflare"
-    }
-  }
-}
-
 locals {
   records = {
     apex = {
       name    = "@"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -32,7 +24,7 @@ locals {
     www = {
       name    = "www"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -42,7 +34,7 @@ locals {
 resource "cloudflare_dns_record" "core" {
   for_each = local.records
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = each.value.name
   type     = each.value.type
   content  = each.value.content

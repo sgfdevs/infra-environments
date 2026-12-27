@@ -1,15 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source = "hashicorp/aws"
-    }
-
-    cloudflare = {
-      source = "cloudflare/cloudflare"
-    }
-  }
-}
-
 locals {
   records = {
     legacy_2020 = {
@@ -22,56 +10,56 @@ locals {
     cms = {
       name    = "cms"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     cms_staging = {
       name    = "cms-staging"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     media = {
       name    = "media"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     media_staging = {
       name    = "media-staging"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     links = {
       name    = "links"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     apex = {
       name    = "@"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     staging = {
       name    = "staging"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     www = {
       name    = "www"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -81,7 +69,7 @@ locals {
 resource "cloudflare_dns_record" "core" {
   for_each = local.records
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = each.value.name
   type     = each.value.type
   content  = each.value.content

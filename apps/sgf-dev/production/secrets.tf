@@ -1,3 +1,7 @@
+locals {
+  environment = "production"
+}
+
 resource "vault_policy" "sgf_dev_production" {
   name   = "sgf-dev-production"
   policy = <<-EOT

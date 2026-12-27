@@ -1,7 +1,7 @@
 module "k3s_data_owner" {
   for_each = local.k3s_vms
 
-  source = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/proxmox-data-owner?ref=main"
+  source = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/proxmox-data-owner?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
 
   name         = "${each.key}-data"
   description  = "Persistent data disk owner for ${each.key}"
@@ -17,7 +17,7 @@ module "k3s_data_owner" {
 module "k3s_vm" {
   for_each = local.k3s_vms
 
-  source = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/proxmox-vm?ref=main"
+  source = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/proxmox-vm?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
 
   name        = each.key
   description = "Managed by OpenTofu for sgfdevs workload cluster"

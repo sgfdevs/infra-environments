@@ -1,16 +1,23 @@
 terraform {
+  required_version = ">= 1.12"
+
+  backend "s3" {}
+
   required_providers {
     aws = {
-      source = "hashicorp/aws"
+      source  = "hashicorp/aws"
+      version = "~> 6.73"
+    }
+    vault = {
+      source  = "hashicorp/vault"
+      version = "~> 5.13"
+    }
+    zitadel = {
+      source  = "zitadel/zitadel"
+      version = "~> 3.3"
     }
     random = {
       source = "hashicorp/random"
-    }
-    vault = {
-      source = "hashicorp/vault"
-    }
-    zitadel = {
-      source = "zitadel/zitadel"
     }
   }
 }
