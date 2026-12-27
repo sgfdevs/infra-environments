@@ -1,3 +1,10 @@
+variable "cloudflare_sgfdevs_api_token" {
+  description = "Cloudflare API token with DNS edit and Tunnel read permissions"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}
+
 variable "zone_name" {
   type = string
 }

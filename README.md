@@ -4,7 +4,7 @@
 Do not apply this checkout. Terragrunt blocks apply and destroy in `root.hcl`.
 Each unit targets a new S3 key at `environments/<unit>/terraform.tfstate`.
 Plans can propose creating existing resources or fail on missing dependency
-outputs. The root `.envrc` loads local provider credentials from SSM.
+outputs. See `.envrc.example` for local provider credentials.
 
 | Path | Scope | Source |
 | --- | --- | --- |

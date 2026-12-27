@@ -5,6 +5,7 @@ unset AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_ARN AWS_ROLE_SESSION_NAME
 export AWS_PROFILE="${SGFDEVS_AWS_PROFILE:-sgfdevs}"
 export AWS_DEFAULT_PROFILE="$AWS_PROFILE"
 export AWS_REGION=us-east-2
+export TF_VAR_aws_profile="$AWS_PROFILE"
 
 strict_env
 
@@ -29,10 +30,10 @@ load_parameters() {
 }
 
 load_parameters \
-  CLOUDFLARE_API_TOKEN=infra-environments/CLOUDFLARE_API_TOKEN \
-  VAULT_TOKEN=infra-app-config/TF_VAR_openbao_token \
+  TF_VAR_cloudflare_sgfdevs_api_token=infra-environments/CLOUDFLARE_API_TOKEN \
+  TF_VAR_openbao_token=infra-app-config/TF_VAR_openbao_token \
   TF_VAR_zitadel_jwt_profile_json=infra-app-config/TF_VAR_zitadel_jwt_profile_json \
   TF_VAR_proxmox_api_token=infra-vm-workloads/TF_VAR_proxmox_api_token \
-  B2_APPLICATION_KEY_ID=infra-vm-workloads/TF_VAR_b2_application_key_id \
-  B2_APPLICATION_KEY=infra-vm-workloads/TF_VAR_b2_application_key \
+  TF_VAR_b2_application_key_id=infra-vm-workloads/TF_VAR_b2_application_key_id \
+  TF_VAR_b2_application_key=infra-vm-workloads/TF_VAR_b2_application_key \
   TF_VAR_cloudflare_opensgf_api_token=infra-vm-workloads/TF_VAR_cloudflare_opensgf_api_token

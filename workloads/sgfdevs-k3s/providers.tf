@@ -4,14 +4,24 @@ provider "proxmox" {
   insecure  = true
 }
 
-provider "aws" {
-  region = var.aws_region
+variable "aws_profile" {
+  type    = string
+  default = null
 }
 
-provider "b2" {}
+provider "aws" {
+  profile = var.aws_profile
+  region  = var.aws_region
+}
+
+provider "b2" {
+  application_key_id = var.b2_application_key_id
+  application_key    = var.b2_application_key
+}
 
 provider "cloudflare" {
-  alias = "sgfdevs"
+  alias     = "sgfdevs"
+  api_token = var.cloudflare_sgfdevs_api_token
 }
 
 provider "cloudflare" {
