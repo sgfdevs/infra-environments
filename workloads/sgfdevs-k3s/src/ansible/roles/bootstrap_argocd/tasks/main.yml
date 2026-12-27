@@ -1,0 +1,25 @@
+---
+- name: Prepare bootstrap inputs
+  ansible.builtin.import_tasks: prepare.yml
+
+- name: Reconcile static AWS bootstrap credentials
+  ansible.builtin.import_tasks: seed-bootstrap-secrets.yml
+  tags: bootstrap_aws_credentials
+
+- name: Install Argo CD
+  ansible.builtin.import_tasks: install.yml
+
+- name: Seed Argo CD access and projects
+  ansible.builtin.import_tasks: seed-argocd.yml
+
+- name: Seed storage credentials
+  ansible.builtin.import_tasks: seed-secrets.yml
+
+- name: Reconcile operators
+  ansible.builtin.import_tasks: operators.yml
+
+- name: Reconcile platform
+  ansible.builtin.import_tasks: platform.yml
+
+- name: Enable applications
+  ansible.builtin.import_tasks: apps.yml
