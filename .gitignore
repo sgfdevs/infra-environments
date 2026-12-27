@@ -1,3 +1,4 @@
+/.envrc
 .envrc.local
 .direnv/
 .env

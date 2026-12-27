@@ -14,4 +14,5 @@ variable "openbao_token" {
   description = "OpenBao authentication token"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
