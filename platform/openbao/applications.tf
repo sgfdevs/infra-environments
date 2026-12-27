@@ -1,5 +1,5 @@
 resource "vault_mount" "applications" {
-  path        = "applications"
+  path        = var.applications_mount_path
   type        = "kv"
   description = "Application secrets"
 

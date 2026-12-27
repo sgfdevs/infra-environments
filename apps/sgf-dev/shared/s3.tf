@@ -1,5 +1,4 @@
 locals {
-  k3s_oidc_issuer            = "k8s-oidc.sgf.dev"
   sgf_dev_media_environments = toset([local.environment])
 }
 
@@ -113,22 +112,22 @@ resource "aws_iam_role" "media" {
   for_each = local.sgf_dev_media_environments
 
   name                 = "sgfdevs-k3s-sgf-dev-${each.key}"
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   description          = "Allow sgf.dev ${each.key} to manage its private S3 media"
-  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/sgfdevs-k3s/SGFDevsK3sApplicationS3WorkloadBoundary"
+  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.k3s_identity.role_path}${var.k3s_identity.s3_boundary_name}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
       Effect = "Allow"
       Principal = {
-        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.k3s_oidc_issuer}"
+        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${var.k3s_identity.oidc_issuer}"
       }
       Action = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = {
-          "${local.k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-          "${local.k3s_oidc_issuer}:sub" = "system:serviceaccount:sgf-dev-${each.key}:sgf-dev-secrets"
+          "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+          "${var.k3s_identity.oidc_issuer}:sub" = "system:serviceaccount:sgf-dev-${each.key}:sgf-dev-secrets"
         }
       }
     }]

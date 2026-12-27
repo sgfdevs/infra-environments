@@ -4,7 +4,7 @@ locals {
 
 resource "aws_iam_user" "hack4goodsgf_production_ses" {
   name = "hack4goodsgf-production-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "sgf.dev"

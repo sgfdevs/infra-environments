@@ -87,7 +87,7 @@ locals {
     email = {
       name    = "email"
       type    = "CNAME"
-      content = "pixel.mxrouting.net"
+      content = var.mxroute.primary
       proxied = false
       ttl     = 1
     }
@@ -164,14 +164,14 @@ locals {
     mail_email = {
       name    = "mail.email"
       type    = "CNAME"
-      content = "pixel.mxrouting.net"
+      content = var.mxroute.primary
       proxied = false
       ttl     = 1
     }
     mailadmin_email = {
       name    = "mailadmin.email"
       type    = "CNAME"
-      content = "pixel.mxrouting.net"
+      content = var.mxroute.primary
       proxied = false
       ttl     = 1
     }
@@ -304,7 +304,7 @@ locals {
     webmail_email = {
       name    = "webmail.email"
       type    = "CNAME"
-      content = "pixel.mxrouting.net"
+      content = var.mxroute.primary
       proxied = false
       ttl     = 1
     }

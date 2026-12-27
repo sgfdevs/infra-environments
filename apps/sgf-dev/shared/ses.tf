@@ -6,7 +6,7 @@ locals {
   sgf_dev_ses_senders = {
     (local.environment) = local.sgf_dev_ses_addresses[local.environment]
   }
-  sgf_dev_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  sgf_dev_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 }
 
 data "aws_caller_identity" "current" {}
@@ -15,7 +15,7 @@ resource "aws_iam_user" "sgf_dev_ses" {
   for_each = local.sgf_dev_ses_senders
 
   name = "sgf-dev-${each.key}-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "sgf.dev"

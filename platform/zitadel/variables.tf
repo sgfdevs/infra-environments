@@ -7,7 +7,6 @@ variable "aws_region" {
 variable "zitadel_domain" {
   description = "ZITADEL API hostname"
   type        = string
-  default     = "id.sgf.dev"
 }
 
 variable "zitadel_jwt_profile_json" {
@@ -15,4 +14,11 @@ variable "zitadel_jwt_profile_json" {
   type        = string
   sensitive   = true
   ephemeral   = true
+}
+
+variable "ses_sender" {
+  type = object({
+    path        = string
+    policy_name = string
+  })
 }

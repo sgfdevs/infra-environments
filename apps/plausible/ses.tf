@@ -7,7 +7,7 @@ data "aws_region" "current" {}
 
 resource "aws_iam_user" "ses" {
   name = "plausible-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "Plausible"
@@ -19,7 +19,7 @@ resource "aws_iam_user" "ses" {
 
 resource "aws_iam_user_policy_attachment" "ses" {
   user       = aws_iam_user.ses.name
-  policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 }
 
 resource "aws_iam_access_key" "ses" {

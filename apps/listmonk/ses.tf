@@ -17,7 +17,7 @@ resource "aws_sesv2_configuration_set" "listmonk" {
 
 resource "aws_iam_user" "ses" {
   name = "listmonk-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "Listmonk"
@@ -29,7 +29,7 @@ resource "aws_iam_user" "ses" {
 
 resource "aws_iam_user_policy_attachment" "ses" {
   user       = aws_iam_user.ses.name
-  policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 }
 
 resource "aws_iam_access_key" "ses" {

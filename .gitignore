@@ -9,6 +9,7 @@
 *.tfstate.*
 *.tfplan
 tfplan
+tfplan.*
 *.tfvars
 *.tfvars.json
 *.log
@@ -16,4 +17,4 @@ tfplan
 .ansible/
 __pycache__/
 *.retry
-ansible/collections/
+**/ansible/collections/

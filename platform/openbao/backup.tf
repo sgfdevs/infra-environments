@@ -9,7 +9,7 @@ resource "vault_policy" "raft_backup" {
 
 resource "vault_auth_backend" "kubernetes" {
   type = "kubernetes"
-  path = "kubernetes"
+  path = var.kubernetes_auth_backend_path
 }
 
 resource "vault_kubernetes_auth_backend_config" "kubernetes" {

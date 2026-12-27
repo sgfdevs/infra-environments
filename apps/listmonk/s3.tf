@@ -1,7 +1,3 @@
-locals {
-  k3s_oidc_issuer = "k8s-oidc.sgf.dev"
-}
-
 resource "aws_s3_bucket" "uploads" {
   bucket = "sgfdevs-listmonk-uploads"
 
@@ -75,22 +71,22 @@ resource "aws_s3_bucket_policy" "uploads" {
 
 resource "aws_iam_role" "listmonk" {
   name                 = "sgfdevs-k3s-listmonk"
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   description          = "Allow Listmonk to manage its private S3 uploads"
-  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/sgfdevs-k3s/SGFDevsK3sApplicationS3WorkloadBoundary"
+  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.k3s_identity.role_path}${var.k3s_identity.s3_boundary_name}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
       Effect = "Allow"
       Principal = {
-        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.k3s_oidc_issuer}"
+        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${var.k3s_identity.oidc_issuer}"
       }
       Action = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = {
-          "${local.k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-          "${local.k3s_oidc_issuer}:sub" = "system:serviceaccount:listmonk:listmonk"
+          "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+          "${var.k3s_identity.oidc_issuer}:sub" = "system:serviceaccount:listmonk:listmonk"
         }
       }
     }]

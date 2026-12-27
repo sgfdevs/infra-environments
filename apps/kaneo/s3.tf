@@ -1,7 +1,6 @@
 locals {
   s3_bucket_name = "sgfdevs-kaneo-assets"
 
-  k3s_oidc_issuer        = "k8s-oidc.sgf.dev"
   k3s_workload_role_name = "sgfdevs-k3s-kaneo"
 }
 
@@ -97,9 +96,9 @@ resource "aws_s3_bucket_policy" "assets" {
 
 resource "aws_iam_role" "kaneo" {
   name                 = local.k3s_workload_role_name
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   description          = "Allow Kaneo to manage objects in its private S3 bucket"
-  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/sgfdevs-k3s/SGFDevsK3sApplicationS3WorkloadBoundary"
+  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.k3s_identity.role_path}${var.k3s_identity.s3_boundary_name}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -107,13 +106,13 @@ resource "aws_iam_role" "kaneo" {
       {
         Effect = "Allow"
         Principal = {
-          Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.k3s_oidc_issuer}"
+          Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${var.k3s_identity.oidc_issuer}"
         }
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
           StringEquals = {
-            "${local.k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-            "${local.k3s_oidc_issuer}:sub" = "system:serviceaccount:kaneo:kaneo-secrets"
+            "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+            "${var.k3s_identity.oidc_issuer}:sub" = "system:serviceaccount:kaneo:kaneo-secrets"
           }
         }
       }

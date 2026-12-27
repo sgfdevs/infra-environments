@@ -19,9 +19,9 @@ resource "aws_iam_user_policy" "bootstrap_reader" {
       Effect = "Allow"
       Action = "ssm:GetParameter"
       Resource = [
-        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/cloudflare-sgfdevs-tunnel-token",
-        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/cloudflare-opensgf-tunnel-token",
-        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/crowdsec-traefik-bouncer-key",
+        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/cloudflare-sgfdevs-tunnel-token",
+        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/cloudflare-opensgf-tunnel-token",
+        "arn:aws:ssm:us-east-2:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/crowdsec-traefik-bouncer-key",
       ]
     }]
   })
@@ -32,7 +32,7 @@ resource "aws_iam_access_key" "bootstrap_reader" {
 }
 
 resource "aws_ssm_parameter" "bootstrap_aws_credentials" {
-  name = "/vm-workloads/sgfdevs/infra-vm-workloads/bootstrap-aws/credentials"
+  name = "${var.ssm_key_prefix}/bootstrap-aws/credentials"
   type = "SecureString"
   # Publish both fields together so readers cannot mix access-key generations.
   value = jsonencode({

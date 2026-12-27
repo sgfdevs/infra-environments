@@ -1,6 +1,5 @@
 locals {
-  s3_bucket_name  = "sgfdevs-owncloud-files"
-  k3s_oidc_issuer = "k8s-oidc.sgf.dev"
+  s3_bucket_name = "sgfdevs-owncloud-files"
 }
 
 resource "aws_s3_bucket" "files" {
@@ -97,22 +96,22 @@ resource "aws_s3_bucket_policy" "files" {
 
 resource "aws_iam_role" "owncloud" {
   name                 = "sgfdevs-k3s-owncloud"
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   description          = "Allow ownCloud to manage file contents in its private S3 bucket"
-  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/sgfdevs-k3s/SGFDevsK3sApplicationS3WorkloadBoundary"
+  permissions_boundary = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.k3s_identity.role_path}${var.k3s_identity.s3_boundary_name}"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
       Effect = "Allow"
       Principal = {
-        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.k3s_oidc_issuer}"
+        Federated = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${var.k3s_identity.oidc_issuer}"
       }
       Action = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = {
-          "${local.k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-          "${local.k3s_oidc_issuer}:sub" = "system:serviceaccount:owncloud:owncloud"
+          "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+          "${var.k3s_identity.oidc_issuer}:sub" = "system:serviceaccount:owncloud:owncloud"
         }
       }
     }]

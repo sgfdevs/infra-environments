@@ -1,7 +1,3 @@
-locals {
-  k3s_oidc_issuer = "k8s-oidc.sgf.dev"
-}
-
 data "aws_caller_identity" "current" {}
 
 resource "vault_policy" "secrets" {
