@@ -1,3 +1,11 @@
+variable "applications_mount_path" {
+  type = string
+}
+
+variable "kubernetes_auth_backend_path" {
+  type = string
+}
+
 variable "aws_region" {
   description = "AWS region for SSM parameters"
   type        = string
@@ -7,7 +15,6 @@ variable "aws_region" {
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.sgf.dev"
 }
 
 variable "openbao_token" {
@@ -15,4 +22,8 @@ variable "openbao_token" {
   type        = string
   sensitive   = true
   ephemeral   = true
+}
+
+variable "dex_openbao_secret_path" {
+  type = string
 }

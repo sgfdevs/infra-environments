@@ -7,7 +7,6 @@ variable "aws_region" {
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.sgf.dev"
 }
 
 variable "openbao_token" {
@@ -25,4 +24,12 @@ variable "applications_mount_path" {
 variable "kubernetes_auth_backend_path" {
   description = "Path of the shared OpenBao Kubernetes auth backend"
   type        = string
+}
+
+variable "k3s_identity" {
+  type = object({
+    oidc_issuer      = string
+    role_path        = string
+    s3_boundary_name = string
+  })
 }

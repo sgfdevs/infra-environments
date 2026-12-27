@@ -1,5 +1,5 @@
 locals {
-  zitadel_ssm_prefix = "/vm-workloads/sgfdevs/infra-vm-workloads/zitadel"
+  zitadel_ssm_prefix = "${var.ssm_key_prefix}/zitadel"
 }
 
 ephemeral "random_password" "zitadel_initial_admin_password" {

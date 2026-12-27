@@ -2,19 +2,19 @@ module "ssh_key" {
   source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
   name                 = "infra-vm-workloads"
   key_version          = 1
-  ssm_private_key_path = "${local.ssm_key_prefix}/ssh-private-key"
+  ssm_private_key_path = "${var.ssm_key_prefix}/ssh-private-key"
 }
 
 module "git_deploy_key" {
   source               = "git::https://github.com/glitchedmob/infra-shared.git//src/tf/modules/ssh-key?ref=1d8a98b165734109a220862595a37c9abfce8d0e"
   name                 = "infra-vm-workloads"
   key_version          = 1
-  ssm_private_key_path = "${local.ssm_key_prefix}/git-deploy-private-key"
-  ssm_public_key_path  = "${local.ssm_key_prefix}/git-deploy-public-key"
+  ssm_private_key_path = "${var.ssm_key_prefix}/git-deploy-private-key"
+  ssm_public_key_path  = "${var.ssm_key_prefix}/git-deploy-public-key"
 }
 
 resource "aws_ssm_parameter" "opensgf_aws_account_id" {
-  name             = "${local.ssm_key_prefix}/opensgf-aws-account-id"
+  name             = "${var.ssm_key_prefix}/opensgf-aws-account-id"
   type             = "String"
   value_wo         = "CHANGEME"
   value_wo_version = 1
@@ -23,7 +23,7 @@ resource "aws_ssm_parameter" "opensgf_aws_account_id" {
 }
 
 resource "aws_ssm_parameter" "lz_aws_account_id" {
-  name             = "${local.ssm_key_prefix}/lz-aws-account-id"
+  name             = "${var.ssm_key_prefix}/lz-aws-account-id"
   type             = "String"
   value_wo         = "CHANGEME"
   value_wo_version = 1
@@ -33,7 +33,7 @@ resource "aws_ssm_parameter" "lz_aws_account_id" {
 
 ephemeral "random_bytes" "openbao_unseal" { length = 32 }
 resource "aws_ssm_parameter" "openbao_unseal_key" {
-  name             = "${local.ssm_key_prefix}/openbao-unseal-key"
+  name             = "${var.ssm_key_prefix}/openbao-unseal-key"
   type             = "SecureString"
   value_wo         = ephemeral.random_bytes.openbao_unseal.base64
   value_wo_version = 1
@@ -41,7 +41,7 @@ resource "aws_ssm_parameter" "openbao_unseal_key" {
 }
 
 resource "aws_ssm_parameter" "dex_github_oauth_client_secret" {
-  name             = "${local.ssm_key_prefix}/dex-github-oauth-client-secret"
+  name             = "${var.ssm_key_prefix}/dex-github-oauth-client-secret"
   type             = "SecureString"
   value_wo         = "CHANGEME"
   value_wo_version = 1
@@ -55,15 +55,15 @@ moved {
 }
 
 ephemeral "random_password" "dex_client" {
-  for_each = toset(["argocd", "grafana", "oauth2-proxy", "openbao", "glitchtip"])
+  for_each = var.dex_client_secret_paths
   length   = 40
   special  = false
 }
 
 resource "aws_ssm_parameter" "dex_client_secret" {
-  for_each = toset(["argocd", "grafana", "oauth2-proxy", "openbao", "glitchtip"])
+  for_each = var.dex_client_secret_paths
 
-  name             = "${local.ssm_key_prefix}/dex-${each.key}-client-secret"
+  name             = each.value
   type             = "SecureString"
   value_wo         = ephemeral.random_password.dex_client[each.key].result
   value_wo_version = 1
@@ -76,7 +76,7 @@ ephemeral "random_password" "argo_workflows_client" {
 }
 
 resource "aws_ssm_parameter" "argo_workflows_client_secret" {
-  name             = "${local.ssm_key_prefix}/dex-argo-workflows-client-secret"
+  name             = "${var.ssm_key_prefix}/dex-argo-workflows-client-secret"
   type             = "SecureString"
   value_wo         = ephemeral.random_password.argo_workflows_client.result
   value_wo_version = 1
@@ -88,7 +88,7 @@ ephemeral "random_password" "oauth2_proxy_cookie" {
   special = false
 }
 resource "aws_ssm_parameter" "oauth2_proxy_cookie_secret" {
-  name             = "${local.ssm_key_prefix}/oauth2-proxy-cookie-secret"
+  name             = "${var.ssm_key_prefix}/oauth2-proxy-cookie-secret"
   type             = "SecureString"
   value_wo         = ephemeral.random_password.oauth2_proxy_cookie.result
   value_wo_version = 1
@@ -103,14 +103,14 @@ ephemeral "random_password" "seaweedfs_secret_key" {
 
 resource "aws_ssm_parameter" "seaweedfs_access_key" {
   for_each = toset(["admin", "observability"])
-  name     = "${local.ssm_key_prefix}/seaweedfs-s3-${each.key}-access-key"
+  name     = "${var.ssm_key_prefix}/seaweedfs-s3-${each.key}-access-key"
   type     = "SecureString"
   value    = "seaweedfs-${each.key}"
 }
 
 resource "aws_ssm_parameter" "seaweedfs_secret_key" {
   for_each         = toset(["admin", "observability"])
-  name             = "${local.ssm_key_prefix}/seaweedfs-s3-${each.key}-secret-key"
+  name             = "${var.ssm_key_prefix}/seaweedfs-s3-${each.key}-secret-key"
   type             = "SecureString"
   value_wo         = ephemeral.random_password.seaweedfs_secret_key[each.key].result
   value_wo_version = 1

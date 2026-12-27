@@ -5,8 +5,6 @@ locals {
   vm_user             = "admin"
   data_disk_interface = "scsi1"
 
-  ssm_key_prefix = "/vm-workloads/sgfdevs/infra-vm-workloads"
-
   k3s_vms = {
     sgfdevs-k3s-01 = {
       node_name    = "x86-node-01"

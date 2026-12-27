@@ -1,5 +1,5 @@
 locals {
-  sgf_dev_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  sgf_dev_ses_policy_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 
   # Incrementing the Laravel version rotates the encryption key.
   staging_laravel_secret_version         = 1
@@ -16,7 +16,7 @@ data "aws_caller_identity" "current" {}
 
 resource "aws_iam_user" "gooddads_enrollment_bot_staging_ses" {
   name = "gooddads-enrollment-bot-staging-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "gooddads-enrollment-bot"

@@ -17,7 +17,7 @@ resource "cloudflare_dns_record" "methodconf_com_access" {
   zone_id = data.cloudflare_zone.this.id
   name    = each.key
   type    = "CNAME"
-  content = "pixel.mxrouting.net"
+  content = var.mxroute.primary
   comment = var.comment
   proxied = false
   ttl     = 1
@@ -26,11 +26,11 @@ resource "cloudflare_dns_record" "methodconf_com_access" {
 resource "cloudflare_dns_record" "methodconf_com_mx" {
   for_each = {
     primary = {
-      content  = "pixel.mxrouting.net"
+      content  = var.mxroute.primary
       priority = 10
     }
     secondary = {
-      content  = "pixel-relay.mxrouting.net"
+      content  = var.mxroute.secondary
       priority = 20
     }
   }

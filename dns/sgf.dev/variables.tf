@@ -24,3 +24,14 @@ variable "public_edge_target" {
   description = "Shared edge target hostname for public platform CNAMEs"
   type        = string
 }
+
+variable "k3s_tunnel_name" {
+  type = string
+}
+
+variable "mxroute" {
+  type = object({
+    primary   = string
+    secondary = string
+  })
+}

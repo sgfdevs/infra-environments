@@ -1,21 +1,20 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  sgfdevs_k3s_oidc_issuer           = "k8s-oidc.sgf.dev"
   sgfdevs_k3s_external_secrets_role = "sgfdevs-k3s-external-secrets"
   sgfdevs_k3s_openbao_role          = "sgfdevs-k3s-openbao"
 
-  sgfdevs_k3s_oidc_provider_arn        = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.sgfdevs_k3s_oidc_issuer}"
-  sgfdevs_k3s_workload_boundary_arn    = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/sgfdevs-k3s/SGFDevsK3sKubernetesWorkloadBoundary"
-  external_secrets_ssm_parameter_arn   = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/*"
+  sgfdevs_k3s_oidc_provider_arn        = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${var.k3s_identity.oidc_issuer}"
+  sgfdevs_k3s_workload_boundary_arn    = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.k3s_identity.role_path}SGFDevsK3sKubernetesWorkloadBoundary"
+  external_secrets_ssm_parameter_arn   = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/*"
   external_secrets_subject             = "system:serviceaccount:external-secrets:external-secrets"
   openbao_subject                      = "system:serviceaccount:openbao:openbao"
-  openbao_unseal_key_ssm_parameter_arn = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/openbao-unseal-key"
+  openbao_unseal_key_ssm_parameter_arn = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/openbao-unseal-key"
 }
 
 resource "aws_iam_role" "external_secrets" {
   name                 = local.sgfdevs_k3s_external_secrets_role
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   permissions_boundary = local.sgfdevs_k3s_workload_boundary_arn
 
   assume_role_policy = jsonencode({
@@ -29,8 +28,8 @@ resource "aws_iam_role" "external_secrets" {
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
           StringEquals = {
-            "${local.sgfdevs_k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-            "${local.sgfdevs_k3s_oidc_issuer}:sub" = local.external_secrets_subject
+            "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+            "${var.k3s_identity.oidc_issuer}:sub" = local.external_secrets_subject
           }
         }
       }
@@ -67,7 +66,7 @@ resource "aws_iam_role_policy" "external_secrets" {
 
 resource "aws_iam_role" "openbao" {
   name                 = local.sgfdevs_k3s_openbao_role
-  path                 = "/sgfdevs-k3s/"
+  path                 = var.k3s_identity.role_path
   permissions_boundary = local.sgfdevs_k3s_workload_boundary_arn
 
   assume_role_policy = jsonencode({
@@ -81,8 +80,8 @@ resource "aws_iam_role" "openbao" {
         Action = "sts:AssumeRoleWithWebIdentity"
         Condition = {
           StringEquals = {
-            "${local.sgfdevs_k3s_oidc_issuer}:aud" = "sts.amazonaws.com"
-            "${local.sgfdevs_k3s_oidc_issuer}:sub" = local.openbao_subject
+            "${var.k3s_identity.oidc_issuer}:aud" = "sts.amazonaws.com"
+            "${var.k3s_identity.oidc_issuer}:sub" = local.openbao_subject
           }
         }
       }

@@ -7,7 +7,6 @@ variable "aws_region" {
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.sgf.dev"
 }
 
 variable "openbao_token" {
@@ -20,7 +19,6 @@ variable "openbao_token" {
 variable "zitadel_domain" {
   description = "ZITADEL API hostname"
   type        = string
-  default     = "id.sgf.dev"
 }
 
 variable "zitadel_jwt_profile_json" {
@@ -38,4 +36,19 @@ variable "applications_mount_path" {
 variable "kubernetes_auth_backend_path" {
   description = "Path of the shared OpenBao Kubernetes auth backend"
   type        = string
+}
+
+variable "ses_sender" {
+  type = object({
+    path        = string
+    policy_name = string
+  })
+}
+
+variable "k3s_identity" {
+  type = object({
+    oidc_issuer      = string
+    role_path        = string
+    s3_boundary_name = string
+  })
 }

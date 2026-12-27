@@ -74,8 +74,8 @@ locals {
   )
 
   cloudflare_tunnel_token_ssm_paths = {
-    sgfdevs = "/vm-workloads/sgfdevs/infra-vm-workloads/cloudflare-sgfdevs-tunnel-token"
-    opensgf = "/vm-workloads/sgfdevs/infra-vm-workloads/cloudflare-opensgf-tunnel-token"
+    sgfdevs = "${var.ssm_key_prefix}/cloudflare-sgfdevs-tunnel-token"
+    opensgf = "${var.ssm_key_prefix}/cloudflare-opensgf-tunnel-token"
   }
   cloudflare_tunnel_token_ssm_versions = {
     sgfdevs = 1
@@ -86,7 +86,7 @@ locals {
 resource "cloudflare_zero_trust_tunnel_cloudflared" "sgfdevs_k3s" {
   provider   = cloudflare.sgfdevs
   account_id = local.cloudflare_sgfdevs_account_id
-  name       = "sgfdevs-infra-k8s-apps"
+  name       = var.k3s_tunnel_name
   config_src = "cloudflare"
 }
 

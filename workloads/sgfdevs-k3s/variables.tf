@@ -43,3 +43,22 @@ variable "b2_application_key" {
   sensitive   = true
   ephemeral   = true
 }
+
+variable "k3s_tunnel_name" {
+  type = string
+}
+
+variable "ssm_key_prefix" {
+  type = string
+}
+
+variable "dex_client_secret_paths" {
+  type = map(string)
+}
+
+variable "k3s_identity" {
+  type = object({
+    oidc_issuer = string
+    role_path   = string
+  })
+}

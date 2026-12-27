@@ -1,13 +1,13 @@
 locals {
   hack4goodsgf_staging_ses_from_address = "hack4good-staging@sgf.dev"
-  sgf_dev_ses_policy_arn                = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  sgf_dev_ses_policy_arn                = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 }
 
 data "aws_caller_identity" "current" {}
 
 resource "aws_iam_user" "hack4goodsgf_staging_ses" {
   name = "hack4goodsgf-staging-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "sgf.dev"

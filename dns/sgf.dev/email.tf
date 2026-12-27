@@ -140,11 +140,11 @@ resource "cloudflare_dns_record" "sgf_dev_mail_dkim" {
 resource "cloudflare_dns_record" "email_sgf_dev_mx" {
   for_each = {
     primary = {
-      content  = "pixel.mxrouting.net"
+      content  = var.mxroute.primary
       priority = 10
     }
     secondary = {
-      content  = "pixel-relay.mxrouting.net"
+      content  = var.mxroute.secondary
       priority = 20
     }
   }

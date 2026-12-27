@@ -2,7 +2,7 @@ data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
 ephemeral "aws_ssm_parameter" "dex_openbao_client_secret" {
-  arn = "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/dex-openbao-client-secret"
+  arn = "arn:aws:ssm:${data.aws_region.current.region}:${data.aws_caller_identity.current.account_id}:parameter${var.dex_openbao_secret_path}"
 }
 
 resource "vault_jwt_auth_backend" "oidc" {
@@ -28,7 +28,7 @@ resource "vault_jwt_auth_backend_role" "admin" {
   token_policies = ["default", vault_policy.application_secrets_admin.name]
   oidc_scopes    = ["openid", "profile", "email", "groups"]
   allowed_redirect_uris = [
-    "https://secrets.sgf.dev/ui/vault/auth/oidc/oidc/callback",
-    "https://secrets.sgf.dev/auth/oidc/callback",
+    "https://${var.openbao_host}/ui/vault/auth/oidc/oidc/callback",
+    "https://${var.openbao_host}/auth/oidc/callback",
   ]
 }

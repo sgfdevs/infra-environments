@@ -1,7 +1,6 @@
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.sgf.dev"
 }
 
 variable "openbao_token" {

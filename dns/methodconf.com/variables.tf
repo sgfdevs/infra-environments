@@ -19,3 +19,14 @@ variable "comment" {
   description = "Comment applied to managed DNS records"
   type        = string
 }
+
+variable "k3s_tunnel_name" {
+  type = string
+}
+
+variable "mxroute" {
+  type = object({
+    primary   = string
+    secondary = string
+  })
+}

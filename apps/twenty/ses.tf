@@ -1,13 +1,13 @@
 locals {
   ses_sender         = "crm@sgf.dev"
-  ses_policy_arn     = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/sgf-dev/SgfDevSESSender"
+  ses_policy_arn     = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
   ses_secret_version = 1
 }
 
 # System email in Twenty v2.41.0 supports SMTP, not the SES API.
 resource "aws_iam_user" "ses" {
   name = "twenty-ses-smtp"
-  path = "/applications/sgf-dev/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "Twenty"

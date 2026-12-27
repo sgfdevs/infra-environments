@@ -3,8 +3,8 @@
 **State migration is pending.** The original repositories remain authoritative.
 Do not apply this checkout. Terragrunt blocks apply and destroy in `root.hcl`.
 Each unit targets a new S3 key at `environments/<unit>/terraform.tfstate`.
-Plans can propose creating existing resources or fail on missing dependency
-outputs. See `.envrc.example` for local provider credentials.
+Plans can propose creating existing resources. See `.envrc.example` for local
+provider credentials.
 
 | Path | Scope | Source |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ outputs. See `.envrc.example` for local provider credentials.
 `apps/sgf-dev` and `apps/methodconf` each have separate `production` and
 `staging` units. Terragrunt combines each unit's secrets configuration with
 the app's `shared/` source. The shared directory has no state of its own.
-Applications consume the mount and authentication paths from `platform/openbao`.
+Applications consume the mount and authentication paths from `platform/openbao.hcl`.
 Services must be reachable before reconciliation. Preserve existing secret
 rotation versions during migration.
 
