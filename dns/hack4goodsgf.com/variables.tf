@@ -1,9 +1,3 @@
-variable "cloudflare_api_token" {
-  description = "Cloudflare API token with DNS edit and Tunnel read permissions"
-  type        = string
-  sensitive   = true
-}
-
 variable "zone_name" {
   type = string
 }

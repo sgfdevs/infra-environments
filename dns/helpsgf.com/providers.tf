@@ -1,6 +1,4 @@
-provider "cloudflare" {
-  api_token = var.cloudflare_api_token
-}
+provider "cloudflare" {}
 
 data "cloudflare_zone" "this" {
   filter = {
